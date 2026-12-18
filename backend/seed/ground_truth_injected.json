@@ -1,0 +1,221 @@
+{
+  "meta": {
+    "at_risk_count": 11,
+    "replaced_previous_students": 20,
+    "rules": "docs/SEED_AND_RISK_RULES.md",
+    "seed": 20261218,
+    "student_count": 20,
+    "students_without_mentor": [],
+    "tag": "LIVE"
+  },
+  "students": [
+    {
+      "archetype": "backlog_high",
+      "at_risk": true,
+      "department": "CSE",
+      "expected_flags": {
+        "BACKLOG": "HIGH"
+      },
+      "roll_no": "INJLIVE001",
+      "semester": 1
+    },
+    {
+      "archetype": "high_plus_med",
+      "at_risk": true,
+      "department": "IT",
+      "expected_flags": {
+        "ATTENDANCE": "HIGH",
+        "BACKLOG": "MED"
+      },
+      "roll_no": "INJLIVE002",
+      "semester": 1
+    },
+    {
+      "archetype": "two_med_att_marks",
+      "at_risk": true,
+      "department": "ECE",
+      "expected_flags": {
+        "ATTENDANCE": "MED",
+        "MARKS": "MED"
+      },
+      "roll_no": "INJLIVE003",
+      "semester": 3
+    },
+    {
+      "archetype": "att_med",
+      "at_risk": false,
+      "department": "MECH",
+      "expected_flags": {
+        "ATTENDANCE": "MED"
+      },
+      "roll_no": "INJLIVE004",
+      "semester": 1
+    },
+    {
+      "archetype": "marks_drop",
+      "at_risk": false,
+      "department": "CSE",
+      "expected_flags": {
+        "MARKS": "MED"
+      },
+      "roll_no": "INJLIVE005",
+      "semester": 5
+    },
+    {
+      "archetype": "three_low",
+      "at_risk": false,
+      "department": "IT",
+      "expected_flags": {
+        "ATTENDANCE": "LOW",
+        "BACKLOG": "LOW",
+        "MARKS": "LOW"
+      },
+      "roll_no": "INJLIVE006",
+      "semester": 3
+    },
+    {
+      "archetype": "att_watch",
+      "at_risk": false,
+      "department": "ECE",
+      "expected_flags": {
+        "ATTENDANCE": "LOW"
+      },
+      "roll_no": "INJLIVE007",
+      "semester": 3
+    },
+    {
+      "archetype": "healthy",
+      "at_risk": false,
+      "department": "MECH",
+      "expected_flags": {},
+      "roll_no": "INJLIVE008",
+      "semester": 3
+    },
+    {
+      "archetype": "att_high",
+      "at_risk": true,
+      "department": "CSE",
+      "expected_flags": {
+        "ATTENDANCE": "HIGH"
+      },
+      "roll_no": "INJLIVE009",
+      "semester": 5
+    },
+    {
+      "archetype": "two_med_att_backlog",
+      "at_risk": true,
+      "department": "IT",
+      "expected_flags": {
+        "ATTENDANCE": "MED",
+        "BACKLOG": "MED"
+      },
+      "roll_no": "INJLIVE010",
+      "semester": 5
+    },
+    {
+      "archetype": "marks_low",
+      "at_risk": true,
+      "department": "ECE",
+      "expected_flags": {
+        "MARKS": "HIGH"
+      },
+      "roll_no": "INJLIVE011",
+      "semester": 5
+    },
+    {
+      "archetype": "att_drop_high",
+      "at_risk": true,
+      "department": "MECH",
+      "expected_flags": {
+        "ATTENDANCE": "HIGH"
+      },
+      "roll_no": "INJLIVE012",
+      "semester": 5
+    },
+    {
+      "archetype": "two_med_marks_cgpa",
+      "at_risk": true,
+      "department": "CSE",
+      "expected_flags": {
+        "CGPA": "MED",
+        "MARKS": "MED"
+      },
+      "roll_no": "INJLIVE013",
+      "semester": 3
+    },
+    {
+      "archetype": "backlog_high",
+      "at_risk": true,
+      "department": "IT",
+      "expected_flags": {
+        "BACKLOG": "HIGH"
+      },
+      "roll_no": "INJLIVE014",
+      "semester": 7
+    },
+    {
+      "archetype": "high_plus_med",
+      "at_risk": true,
+      "department": "ECE",
+      "expected_flags": {
+        "ATTENDANCE": "HIGH",
+        "BACKLOG": "MED"
+      },
+      "roll_no": "INJLIVE015",
+      "semester": 7
+    },
+    {
+      "archetype": "two_med_att_marks",
+      "at_risk": true,
+      "department": "MECH",
+      "expected_flags": {
+        "ATTENDANCE": "MED",
+        "MARKS": "MED"
+      },
+      "roll_no": "INJLIVE016",
+      "semester": 3
+    },
+    {
+      "archetype": "att_med",
+      "at_risk": false,
+      "department": "CSE",
+      "expected_flags": {
+        "ATTENDANCE": "MED"
+      },
+      "roll_no": "INJLIVE017",
+      "semester": 1
+    },
+    {
+      "archetype": "marks_drop",
+      "at_risk": false,
+      "department": "IT",
+      "expected_flags": {
+        "MARKS": "MED"
+      },
+      "roll_no": "INJLIVE018",
+      "semester": 5
+    },
+    {
+      "archetype": "three_low",
+      "at_risk": false,
+      "department": "ECE",
+      "expected_flags": {
+        "ATTENDANCE": "LOW",
+        "BACKLOG": "LOW",
+        "MARKS": "LOW"
+      },
+      "roll_no": "INJLIVE019",
+      "semester": 1
+    },
+    {
+      "archetype": "att_watch",
+      "at_risk": false,
+      "department": "MECH",
+      "expected_flags": {
+        "ATTENDANCE": "LOW"
+      },
+      "roll_no": "INJLIVE020",
+      "semester": 1
+    }
+  ]
+}

@@ -22,3 +22,14 @@ build/
 Thumbs.db
 .vscode/
 .idea/
+
+.env
+frontend/.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+*.db
+*.zip

@@ -1,48 +1,104 @@
-# YCCE HACKumbh 2026 - Project Repository
+# YCCE HACKumbh 2026 - ED-04 Student Development and Mentor-Mentee ERP
 
-> Public repository for judges to track our progress live.
+Team **CTRL_FREAKS**. Public repository so judges can follow our progress live.
+Problem: ED-04, a campus ERP with mentor-mentee allocation, early-warning risk flags,
+conflict-free scheduling with live disruption repair, and strict role-based access.
 
-## Team
+| Member | Role |
+|--------|------|
+| M1 (Burhan) | Backend, engines, verifier, tests |
+| M2 | Frontend |
 
-| Member | Role | GitHub |
-|--------|------|--------|
-| Member 1 (Burhan) | TBD | @TODO |
-| Member 2 | TBD | @TODO |
+Read [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) for the full plan and
+[docs/PROGRESS.md](docs/PROGRESS.md) for the running log.
 
-## Problem Statement
+## Quick start (backend)
 
-_To be added._
+Requires **Python 3.11+** and **Docker Desktop** (running).
 
-## Our Solution
+```bash
+# 1. Configure (once)
+cp .env.example .env
+#    then open .env and set a real JWT_SECRET (min 32 chars):
+#    python3 -c "import secrets; print(secrets.token_urlsafe(48))"
 
-_To be added once the problem statement is finalised._
+# 2. Start PostgreSQL
+docker compose up -d
+docker compose ps            # wait until the db shows "healthy"
 
-## Tech Stack
+# 3. Python environment (once)
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 
-_To be added._
+# 4. Create the schema from migrations
+alembic upgrade head
 
-## Project Structure
+# 5. Run the API
+uvicorn app.main:app --reload --port 8000
+```
+
+Check it: open <http://localhost:8000/health>. You should see `"status": "ok"` and
+`"database": "up"`. Interactive API docs: <http://localhost:8000/docs>.
+If PostgreSQL is stopped (`docker compose stop`), `/health` returns HTTP 503 and `"database": "down"`.
+
+## Quick start (frontend)
+
+```bash
+cd frontend
+cp .env.example .env
+npm install
+npm run dev
+```
+
+Open <http://localhost:5173>. Sign in with any of the 4 demo accounts (`student@demo.local`, `mentor@demo.local`, `hod@demo.local`, `admin@demo.local`; password `Demo@12345`).
+
+## Run the verifier
+
+While the backend is running on port `8000`:
+
+```bash
+python3 verifier/verify.py --base-url http://localhost:8000
+```
+
+## Run the tests
+
+```bash
+cd backend && source .venv/bin/activate
+pytest
+```
+
+Tests use a separate database named `<your db>_test` (created and migrated automatically).
+They never touch your development data.
+
+## Useful commands
+
+| Task | Command |
+|------|---------|
+| Stop the database | `docker compose stop` |
+| Wipe the database completely | `docker compose down -v` then `docker compose up -d` and `alembic upgrade head` |
+| New migration after model changes | `alembic revision --autogenerate -m "describe change"` |
+
+## Repository layout
 
 ```
-.
-├── README.md            # You are here
-├── docs/
-│   ├── PROGRESS.md      # Running log of what we built and when
-│   └── TASKS.md         # Work split between members
-├── .github/
-│   └── pull_request_template.md
-└── (source code folders will be added as we build)
+backend/    FastAPI app, models, migrations, tests, seed scripts
+frontend/   React + Vite app (M2)
+verifier/   Standalone verification script
+docs/       Plan, progress log, task board, API contract
 ```
 
-## Progress
+## Status
 
-See [docs/PROGRESS.md](docs/PROGRESS.md) for a timestamped log, and the
-[commit history](../../commits) for every change.
-
-## How to Run
-
-_To be added._
+Milestone 1 (runnable foundation) delivered. See `docs/PROGRESS.md`.
+Seed data, demo accounts, authentication and the engines arrive in later milestones.
 
 ## License
 
 MIT
+
+
+## Fast judge showcase prototype
+
+A self-contained working demonstration is available in [`showcase_prototype/`](showcase_prototype/). It provides a local role-based dashboard, mentor allocation, rule-based risk recomputation, timetable generation, room-outage repair, and audit activity using synthetic data. For the fastest local launch, see [`showcase_prototype/README.md`](showcase_prototype/README.md) or run `showcase_prototype/run.sh`. This prototype uses SQLite for zero-friction demonstration and is explicitly separate from the PostgreSQL production architecture required by the project plan.
