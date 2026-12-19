@@ -185,7 +185,7 @@ Prints a pass/fail table and exits non-zero on failure. Checks:
 3. **RBAC:** log in as each of 4 roles, call a fixed list of allowed and forbidden endpoints, assert 200 for allowed and 403 for forbidden, and assert data scoping (a student sees only own rows, a mentor only own mentees, HOD only own department).
 4. **Risk accuracy:** compare computed flags with `ground_truth.json`, report precision and recall (target 100% on seed cohort).
 5. **Disruption drill:** inject a disruption via API, assert repair returns 0 conflicts and unaffected entries unchanged.
-Must run with one command: `python verifier/verify.py --base-url http://localhost:8000`.
+Must run with one command: `python verifier/verify.py --base-url http://localhost:8001`.
 
 ## 12. Work split
 

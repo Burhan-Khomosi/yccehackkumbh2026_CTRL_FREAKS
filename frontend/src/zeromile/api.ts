@@ -1,6 +1,6 @@
 // One place for every network call, so components stay clean.
 export const API_BASE =
-  (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:8000/api/v1";
+  (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:8001/api/v1";
 
 // If your login stores the JWT under another key, change it here (one place only).
 const TOKEN_KEY = "token";

@@ -10,7 +10,7 @@ Runs against a live backend API server and checks:
 6. Live disruption repair drill (room outage -> 0 conflicts, unaffected entries preserved)
 
 Usage:
-    python verifier/verify.py --base-url http://localhost:8000
+    python verifier/verify.py --base-url http://localhost:8001
 """
 from __future__ import annotations
 
@@ -92,7 +92,7 @@ def find_local_conflicts(entries: list[dict]) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify live YCCE ED-04 backend against all hard rules.")
-    parser.add_argument("--base-url", default="http://localhost:8000", help="Backend API base URL")
+    parser.add_argument("--base-url", default="http://localhost:8001", help="Backend API base URL")
     parser.add_argument(
         "--ground-truth",
         type=Path,

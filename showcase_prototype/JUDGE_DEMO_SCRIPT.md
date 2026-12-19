@@ -2,7 +2,7 @@
 
 ## Before judges arrive
 
-- Start the prototype and open `http://127.0.0.1:8000`.
+- Start the prototype and open `http://127.0.0.1:8001`.
 - Confirm `/health` returns `{"status":"ok","database":"sqlite-demo","prototype":true}`.
 - Use only the provided synthetic demo accounts.
 - Keep API docs open in another tab at `/docs` if judges want to inspect endpoints.

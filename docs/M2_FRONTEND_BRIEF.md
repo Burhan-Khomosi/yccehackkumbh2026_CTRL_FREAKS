@@ -21,7 +21,7 @@ React + Vite, Tailwind CSS, React Router, Axios, Recharts. Plain JavaScript or T
    npm run dev
    ```
 4. Follow the Tailwind + Vite setup guide on tailwindcss.com (the Vite plugin method).
-5. Add `frontend/.env.example` containing `VITE_API_BASE_URL=http://localhost:8000/api/v1`. Never commit `.env`.
+5. Add `frontend/.env.example` containing `VITE_API_BASE_URL=http://localhost:8001/api/v1`. Never commit `.env`.
 
 ## 3. Suggested structure
 

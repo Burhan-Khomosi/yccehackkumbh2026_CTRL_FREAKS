@@ -33,7 +33,7 @@ export async function fetchMeApi() {
 }
 
 export async function fetchHealthApi() {
-  const rootUrl = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1").replace(/\/api\/v1\/?$/, "");
+  const rootUrl = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8001/api/v1").replace(/\/api\/v1\/?$/, "");
   const { data } = await apiClient.get<{ status: string; database: string }>(`${rootUrl}/health`);
   return data;
 }

@@ -66,6 +66,9 @@ def create_app() -> FastAPI:
         app.include_router(router, prefix="/api/v1")
 
     from app.routers import assistant, documents
+    from app.routers import assistant, documents, notifications, timetables
+    for extra in (assistant.router, documents.router, notifications.router, timetables.router):
+        app.include_router(extra, prefix="/api/v1")
     for extra in (assistant.router, documents.router):
         app.include_router(extra, prefix="/api/v1")
     @app.middleware("http")
@@ -94,6 +97,7 @@ def create_app() -> FastAPI:
         return JSONResponse(body, status_code=200 if db_ok else 503)
 
     return app
+
 
 
 app = create_app()

@@ -9,10 +9,10 @@ cd showcase_prototype
 python3 -m venv .venv
 source .venv/bin/activate       # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-uvicorn app:app --reload --port 8000
+uvicorn app:app --reload --port 8001
 ```
 
-Open http://127.0.0.1:8000. API docs: http://127.0.0.1:8000/docs.
+Open http://127.0.0.1:8001. API docs: http://127.0.0.1:8001/docs.
 
 ## Demo accounts
 

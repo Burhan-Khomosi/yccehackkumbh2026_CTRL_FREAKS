@@ -1,6 +1,6 @@
 # API Contract — YCCE ED-04 ERP
 
-Base URL: `http://localhost:8000/api/v1` (Health check at `GET /health`).
+Base URL: `http://localhost:8001/api/v1` (Health check at `GET /health`).
 Auth header: `Authorization: Bearer <access_token>`.
 All errors follow `{ "detail": "<message>", "request_id": "<id>" }`.
 Roles: `STUDENT`, `MENTOR`, `HOD`, `ADMIN`.

@@ -73,7 +73,7 @@ const SEED_ITEMS: PlannerItem[] = [
 ];
 
 export const AcademicHubSection: React.FC<Props> = ({
-  apiBaseUrl = "http://localhost:8000/api/v1",
+  apiBaseUrl = "http://localhost:8001/api/v1",
   authToken,
 }) => {
   const [items, setItems] = useState<PlannerItem[]>(() => {

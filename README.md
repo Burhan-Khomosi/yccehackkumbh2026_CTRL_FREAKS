@@ -36,11 +36,11 @@ pip install -r requirements.txt
 alembic upgrade head
 
 # 5. Run the API
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --port 8001
 ```
 
-Check it: open <http://localhost:8000/health>. You should see `"status": "ok"` and
-`"database": "up"`. Interactive API docs: <http://localhost:8000/docs>.
+Check it: open <http://localhost:8001/health>. You should see `"status": "ok"` and
+`"database": "up"`. Interactive API docs: <http://localhost:8001/docs>.
 If PostgreSQL is stopped (`docker compose stop`), `/health` returns HTTP 503 and `"database": "down"`.
 
 ## Quick start (frontend)
@@ -56,10 +56,10 @@ Open <http://localhost:5173>. Sign in with any of the 4 demo accounts (`student@
 
 ## Run the verifier
 
-While the backend is running on port `8000`:
+While the backend is running on port `8001`:
 
 ```bash
-python3 verifier/verify.py --base-url http://localhost:8000
+python3 verifier/verify.py --base-url http://localhost:8001
 ```
 
 ## Run the tests
