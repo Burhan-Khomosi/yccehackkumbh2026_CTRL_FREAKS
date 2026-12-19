@@ -22,7 +22,21 @@ build/
 Thumbs.db
 .vscode/
 .idea/
+cat << 'EOF' >> .gitignore
 
+# Hackathon local secrets, caches, builds, and backups
+.env
+frontend/.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+*.db
+*.zip
+
+# Hackathon local secrets, caches, builds, and backups
 .env
 frontend/.env
 .venv/

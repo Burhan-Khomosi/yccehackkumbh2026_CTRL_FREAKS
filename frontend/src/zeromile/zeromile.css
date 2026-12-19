@@ -1,0 +1,153 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap");
+
+/* Everything is scoped under .zm-root and prefixed zm-, so it cannot clash with your existing CSS. */
+.zm-root {
+  --zm-chalk: #e6ece3;      /* survey-sheet grey-green */
+  --zm-plate: #f6f8f2;      /* card surface */
+  --zm-forest: #10352d;     /* ink, borders, primary */
+  --zm-moss: #46605a;       /* secondary text */
+  --zm-line: #b4c3b6;       /* hairlines */
+  --zm-orange: #f28c0f;     /* Nagpur orange: fills only, never text on light */
+  --zm-lake: #2a6f8c;
+  --zm-brick: #a8382a;
+  --zm-ok: #2e7d4f;
+  --zm-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --zm-body: "Hanken Grotesk", system-ui, sans-serif;
+
+  min-height: 100vh;
+  padding: 28px 20px 64px;
+  box-sizing: border-box;
+  color: var(--zm-forest);
+  font: 400 1rem/1.55 var(--zm-body);
+  /* faint elevation contours, like a survey map */
+  background:
+    repeating-radial-gradient(circle at 10% 6%, transparent 0 30px, rgba(16, 53, 45, 0.06) 30px 31px),
+    repeating-radial-gradient(circle at 92% 96%, transparent 0 38px, rgba(42, 111, 140, 0.08) 38px 39px),
+    var(--zm-chalk);
+}
+.zm-root *, .zm-root *::before, .zm-root *::after { box-sizing: inherit; }
+.zm-wrap { max-width: 1120px; margin: 0 auto; }
+.zm-root h1, .zm-root h2, .zm-root h3 { font-family: var(--zm-display); margin: 0; }
+.zm-root [hidden] { display: none !important; }
+
+/* ---------- header and milestone-stone tabs ---------- */
+.zm-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+.zm-brand { display: flex; gap: 14px; align-items: center; }
+.zm-brand h1 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.zm-brand p { margin: 6px 0 0; color: var(--zm-moss); font-size: 0.92rem; max-width: 34ch; }
+
+.zm-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+.zm-tab {
+  font: 600 0.92rem var(--zm-body);
+  color: var(--zm-forest);
+  background: var(--zm-plate);
+  border: 2px solid var(--zm-forest);
+  border-top: 9px solid var(--zm-forest);       /* the painted band of a milestone */
+  border-radius: 18px 18px 4px 4px;             /* rounded stone top */
+  padding: 8px 18px 10px;
+  cursor: pointer;
+}
+.zm-tab:hover { background: #fff; }
+.zm-tab[aria-selected="true"] { background: var(--zm-forest); color: var(--zm-plate); border-top-color: var(--zm-orange); }
+
+.zm-root :is(button, input, select, textarea):focus-visible { outline: 3px solid var(--zm-lake); outline-offset: 2px; }
+
+/* ---------- plates (cards) ---------- */
+.zm-plate { background: var(--zm-plate); border: 2px solid var(--zm-forest); border-radius: 6px; padding: 20px 22px 22px; min-width: 0; }
+.zm-plate-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 2px dashed var(--zm-line); }
+.zm-plate-head h2 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
+.zm-sub { margin: 4px 0 0; color: var(--zm-moss); font-size: 0.92rem; }
+.zm-h3 { font-size: 1.05rem; margin: 24px 0 10px; }
+.zm-empty { color: var(--zm-moss); margin: 14px 0 0; }
+.zm-error { color: var(--zm-brick); font-weight: 600; margin: 10px 0 0; }
+.zm-note { color: var(--zm-ok); font-weight: 600; margin: 10px 0 0; }
+
+.zm-badge { font-size: 0.8rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 2px solid var(--zm-forest); white-space: nowrap; }
+.zm-badge.is-live { background: var(--zm-orange); }
+.zm-badge.is-offline { background: transparent; color: var(--zm-moss); border-color: var(--zm-line); white-space: normal; }
+
+/* ---------- buttons, chips, inputs ---------- */
+.zm-btn { font: 700 0.95rem var(--zm-body); color: var(--zm-forest); background: var(--zm-orange); border: 2px solid var(--zm-forest); border-radius: 6px; padding: 9px 20px; cursor: pointer; }
+.zm-btn:hover:not(:disabled) { background: #ffa22e; }
+.zm-btn:active:not(:disabled) { transform: translateY(1px); }
+.zm-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.zm-btn.is-ghost { background: transparent; }
+.zm-btn.is-small { padding: 5px 14px; font-size: 0.88rem; }
+
+.zm-chip { font: 500 0.88rem var(--zm-body); color: var(--zm-forest); background: transparent; border: 1.5px solid var(--zm-forest); border-radius: 999px; padding: 6px 14px; cursor: pointer; text-align: left; }
+.zm-chip:hover { background: #fff; }
+.zm-chip.is-on { background: var(--zm-forest); color: var(--zm-plate); }
+
+.zm-search, .zm-form select, .zm-form textarea, .zm-compose textarea {
+  width: 100%; font: 400 1rem var(--zm-body); color: var(--zm-forest);
+  background: #fff; border: 2px solid var(--zm-forest); border-radius: 6px; padding: 10px 12px;
+}
+.zm-form { display: grid; gap: 12px; }
+.zm-form label { display: grid; gap: 6px; font-weight: 600; font-size: 0.92rem; }
+.zm-form textarea, .zm-compose textarea { resize: vertical; }
+
+/* ---------- chat ---------- */
+.zm-chat { display: flex; flex-direction: column; height: min(74vh, 720px); }
+.zm-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 4px 4px 8px 0; scrollbar-width: thin; }
+.zm-welcome { margin: auto 0; padding: 8px 0; }
+.zm-welcome-title { font: 700 1.6rem/1.2 var(--zm-display); margin: 0 0 16px; max-width: 24ch; }
+.zm-starters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.zm-msg { max-width: min(78%, 62ch); padding: 11px 15px; white-space: pre-wrap; overflow-wrap: anywhere; animation: zm-in 0.18s ease-out; }
+.zm-msg.is-me { align-self: flex-end; background: var(--zm-forest); color: var(--zm-plate); border-radius: 14px 14px 3px 14px; }
+.zm-msg.is-guide { align-self: flex-start; background: #fff; border: 2px solid var(--zm-line); border-radius: 14px 14px 14px 3px; }
+
+.zm-docchip { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; margin: 8px 0 2px; padding: 9px 12px; font: 600 0.92rem var(--zm-body); color: var(--zm-forest); background: var(--zm-plate); border: 2px dashed var(--zm-forest); border-radius: 6px; cursor: pointer; text-align: left; white-space: normal; }
+.zm-docchip:hover { background: var(--zm-orange); border-style: solid; }
+.zm-docchip-act { font-size: 0.82rem; text-decoration: underline; flex-shrink: 0; }
+
+.zm-typing { display: inline-flex; gap: 4px; }
+.zm-typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--zm-moss); animation: zm-bob 1s infinite ease-in-out; }
+.zm-typing i:nth-child(2) { animation-delay: 0.15s; }
+.zm-typing i:nth-child(3) { animation-delay: 0.3s; }
+
+.zm-compose { display: flex; gap: 10px; align-items: flex-end; margin-top: 12px; padding-top: 14px; border-top: 2px dashed var(--zm-line); }
+.zm-compose textarea { flex: 1; min-height: 44px; max-height: 140px; resize: none; }
+
+/* ---------- vault ---------- */
+.zm-vault { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.zm-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+.zm-docs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; transition: opacity 0.15s; }
+.zm-docs.is-loading { opacity: 0.5; }
+.zm-doc { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; background: #fff; border: 2px solid var(--zm-line); border-left: 8px solid var(--zm-orange); border-radius: 4px; }
+.zm-doc h3 { font-size: 1.02rem; }
+.zm-doc p { margin: 0 0 6px; color: var(--zm-moss); font-size: 0.9rem; flex: 1; }
+.zm-doc-cat { font-size: 0.8rem; font-weight: 600; color: var(--zm-lake); }
+
+.zm-reqs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.zm-reqs li { padding: 12px 14px; background: #fff; border: 2px solid var(--zm-line); border-radius: 4px; display: grid; gap: 4px; }
+.zm-purpose { color: var(--zm-moss); font-size: 0.88rem; }
+.zm-reject { margin: 6px 0 0; color: var(--zm-brick); font-weight: 600; font-size: 0.9rem; }
+.zm-steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.zm-steps li { padding: 5px 0 0 !important; border: 0 !important; background: none !important; border-top: 5px solid var(--zm-line) !important; border-radius: 0 !important; font-size: 0.78rem; color: var(--zm-moss); }
+.zm-steps li.is-done { border-top-color: var(--zm-orange) !important; color: var(--zm-forest); font-weight: 600; }
+
+/* ---------- growth trail ---------- */
+.zm-trail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.zm-radar { width: 100%; max-width: 440px; display: block; margin: 0 auto; overflow: visible; }
+.zm-ring { fill: none; stroke: var(--zm-line); stroke-width: 1; }
+.zm-shape { fill: rgba(242, 140, 15, 0.38); stroke: var(--zm-forest); stroke-width: 2.5; stroke-linejoin: round; }
+.zm-dot { fill: var(--zm-forest); }
+.zm-axis { font: 600 11.5px var(--zm-body); fill: var(--zm-forest); }
+.zm-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.zm-bar-top { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 5px; }
+.zm-bar { height: 12px; background: #fff; border: 2px solid var(--zm-forest); border-radius: 3px; overflow: hidden; }
+.zm-bar > div { height: 100%; background: var(--zm-orange); border-right: 2px solid var(--zm-forest); }
+.zm-next { margin-top: 22px; padding: 14px 16px; border: 2px solid var(--zm-forest); border-left: 10px solid var(--zm-lake); background: #fff; border-radius: 4px; }
+.zm-next h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.zm-next p { margin: 0; color: var(--zm-moss); }
+
+/* ---------- motion and small screens ---------- */
+@keyframes zm-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes zm-bob { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-4px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .zm-msg, .zm-typing i, .zm-docs { animation: none; transition: none; } }
+@media (max-width: 860px) {
+  .zm-vault, .zm-trail { grid-template-columns: minmax(0, 1fr); }
+  .zm-msg { max-width: 92%; }
+  .zm-chat { height: 78vh; }
+}

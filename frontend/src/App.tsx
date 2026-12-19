@@ -9,6 +9,8 @@ import MentorDashboard from "./pages/mentor/MentorDashboard";
 import StudentDashboard from "./pages/student/StudentDashboard";
 import StudentDevelopment from "./pages/student/StudentDevelopment";
 import StudentWorkflows from "./pages/student/StudentWorkflows";
+import { AcademicHubSection } from "./components/AcademicHubSection";
+import ZeroMileHub from "./zeromile/ZeroMileHub";
 
 function HomeRedirect() {
   const { user, loading } = useAuth();
@@ -30,17 +32,50 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <RoleRoute roles={["STUDENT"]}>
+                  
                   <Layout><StudentDashboard /></Layout>
                 </RoleRoute>
               </ProtectedRoute>
-            }
-          />
+            }/>
+            <Route
+            path="/student/zeromile"
+            element={
+              <ProtectedRoute>
+                <RoleRoute roles={["STUDENT"]}>
+                  
+                  <Layout><StudentDashboard /></Layout>
+                </RoleRoute>
+              </ProtectedRoute>
+            }/>
+          <Route
+        path="/student/hub"
+        element={
+          <ProtectedRoute>
+            <RoleRoute roles={["STUDENT"]}>
+              <Layout>
+                <AcademicHubSection />
+              </Layout>
+            </RoleRoute>
+          </ProtectedRoute>
+        }
+        />
+      
           <Route
             path="/student/development"
             element={
               <ProtectedRoute>
                 <RoleRoute roles={["STUDENT"]}>
                   <Layout><StudentDevelopment /></Layout>
+                </RoleRoute>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/student/zero-mile"
+            element={
+              <ProtectedRoute>
+                <RoleRoute roles={["STUDENT"]}>
+                  <Layout><ZeroMileHub /></Layout>
                 </RoleRoute>
               </ProtectedRoute>
             }

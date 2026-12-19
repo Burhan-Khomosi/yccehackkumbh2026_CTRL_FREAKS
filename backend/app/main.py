@@ -3,6 +3,7 @@ import time
 import uuid
 
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app import __version__
@@ -15,12 +16,11 @@ log = logging.getLogger("app.request")
 
 
 def create_app() -> FastAPI:
-    settings = get_settings()  # fails fast if configuration is invalid
+    settings = get_settings()
     configure_logging(settings.log_level)
 
     app = FastAPI(title="YCCE ED-04 Student Development ERP", version=__version__)
     register_error_handlers(app)
-    from fastapi.middleware.cors import CORSMiddleware
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[
@@ -33,7 +33,21 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    from app.routers import auth, students, mentors, risk, schedule, mentoring, workflows, development, reports, audit, judge
+    from app.routers import (
+        audit,
+        auth,
+        development,
+        judge,
+        mentoring,
+        mentors,
+        planner,
+        reports,
+        risk,
+        schedule,
+        students,
+        workflows,
+    )
+
     for router in (
         auth.router,
         students.router,
@@ -43,12 +57,17 @@ def create_app() -> FastAPI:
         mentoring.router,
         workflows.router,
         development.router,
+        planner.router,
         reports.router,
         audit.router,
         judge.router,
+        
     ):
         app.include_router(router, prefix="/api/v1")
 
+    from app.routers import assistant, documents
+    for extra in (assistant.router, documents.router):
+        app.include_router(extra, prefix="/api/v1")
     @app.middleware("http")
     async def request_context(request: Request, call_next):
         rid = request.headers.get("X-Request-ID") or uuid.uuid4().hex[:12]
@@ -58,7 +77,6 @@ def create_app() -> FastAPI:
             response = await call_next(request)
         finally:
             ms = (time.perf_counter() - start) * 1000
-            # Path only: no query string, headers or body, so no tokens or personal data reach the log.
             log.info("%s %s %.1fms", request.method, request.url.path, ms)
             request_id_var.reset(token)
         response.headers["X-Request-ID"] = rid
@@ -66,7 +84,6 @@ def create_app() -> FastAPI:
 
     @app.get("/health", tags=["system"])
     def health():
-        """200 only if the database really answers a query; otherwise 503."""
         db_ok = check_database()
         body = {
             "status": "ok" if db_ok else "unhealthy",

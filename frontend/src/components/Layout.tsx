@@ -24,6 +24,7 @@ const NAV_BY_ROLE: Record<Role, NavItem[]> = {
     { to: "/student", label: "Dashboard", icon: LayoutDashboard },
     { to: "/student/development", label: "Portfolio & Growth", icon: Award },
     { to: "/student/workflows", label: "Requests & Grievances", icon: FileText },
+    { to: "/student/zero-mile", label: "Zero Mile", icon: Activity },
   ],
   MENTOR: [
     { to: "/mentor", label: "Mentor Console", icon: Users },
