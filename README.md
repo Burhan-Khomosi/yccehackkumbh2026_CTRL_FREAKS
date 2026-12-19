@@ -6,8 +6,8 @@ conflict-free scheduling with live disruption repair, and strict role-based acce
 
 | Member | Role |
 |--------|------|
-| M1 (Burhan) | Backend, engines, verifier, tests |
-| M2 | Frontend |
+| M1 (Burhan) |Frontend, Backend, engines, verifier, tests |
+| M2 (Sanvi) | Frontend |
 
 Read [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) for the full plan and
 [docs/PROGRESS.md](docs/PROGRESS.md) for the running log.
